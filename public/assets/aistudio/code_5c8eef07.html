@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Labour Schemes — JANASEVA ONE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#75FF9E',
+        'on-primary': '#003918',
+        'primary-container': '#00E676',
+        'on-primary-container': '#00210B',
+        'secondary': '#FFB1C1',
+        'on-secondary': '#66002A',
+        'tertiary': '#8DCDFF',
+        'on-tertiary': '#00344F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#0B0E14',
+        'on-background': '#E1E2EB',
+        'surface': '#10131A',
+        'surface-container-lowest': '#0B0E14',
+        'surface-container-low': '#161A23',
+        'surface-container': '#1D222D',
+        'surface-container-high': '#272D3B',
+        'on-surface': '#E1E2EB',
+        'on-surface-variant': '#A9ABB3',
+        'outline': '#5C6373',
+        'outline-variant': '#2E3442',
+        'farmer-bg': '#071A10',
+        'on-farmer-bg': '#E4F5E3',
+        'farmer-surface': '#0D2818',
+        'on-farmer-surface': '#E4F5E3',
+        'farmer-surface-high': '#143B24',
+        'farmer-accent': '#00E676',
+        'on-farmer-accent': '#003918',
+        'farmer-muted': '#85B896',
+        'women-bg': '#1D0818',
+        'on-women-bg': '#FFECEE',
+        'women-surface': '#2D0E26',
+        'on-women-surface': '#FFECEE',
+        'women-surface-high': '#3E1635',
+        'women-accent': '#FF4081',
+        'on-women-accent': '#1D0818',
+        'women-muted': '#E09CB6',
+        'business-bg': '#061326',
+        'on-business-bg': '#E6F2FF',
+        'business-surface': '#0C203D',
+        'on-business-surface': '#E6F2FF',
+        'business-surface-high': '#132E54',
+        'business-accent': '#00B0FF',
+        'on-business-accent': '#001E30',
+        'business-muted': '#88B4D9',
+        'labour-bg': '#0A0B0D',
+        'on-labour-bg': '#F1F5F9',
+        'labour-surface': '#16181D',
+        'on-labour-surface': '#F1F5F9',
+        'labour-surface-high': '#22252C',
+        'labour-accent': '#E2E8F0',
+        'on-labour-accent': '#0A0B0D',
+        'labour-muted': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-labour-bg font-body min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-[390px] min-h-[884px] bg-labour-bg flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-20 bg-labour-bg border-b border-labour-accent/20 px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-9 h-9 rounded-md bg-labour-surface-high border border-labour-accent/40 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md text-labour-accent" aria-hidden="true">engineering</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-title text-title-md text-on-labour-bg" data-design-text-token="title-md">Shramik Shield</span>
+          <span class="font-mono text-mono-sm text-labour-muted" data-design-text-token="mono-sm">Hubballi, Karnataka</span>
+        </div>
+      </div>
+      <a href="../category-selection/CategorySelection.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-labour-surface border border-labour-accent/30 text-labour-accent font-label text-label-sm hover:border-labour-accent transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">swap_horiz</span>
+        <span data-design-text-token="label-sm">Switch</span>
+      </a>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-md p-page-margin pb-24">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-on-labour-bg" data-design-text-token="headline-lg">Labour Welfare Schemes</h1>
+        <p class="font-body text-body-md text-labour-muted" data-design-text-token="body-md">Construction worker, insurance, pension &amp; social security.</p>
+      </div>
+
+      <label class="relative flex items-center">
+        <span aria-hidden="true" class="material-symbols-outlined text-title-md text-labour-muted absolute left-gutter-md">search</span>
+        <input id="l-search" type="search" placeholder="Search e-SHRAM, pension, ESIC..." class="w-full rounded-md bg-labour-surface border border-labour-accent/30 pl-10 pr-gutter-lg py-gutter-md font-body text-body-md text-on-labour-surface placeholder:text-labour-muted focus:border-labour-accent focus-visible:ring-2 focus-visible:ring-labour-accent focus:outline-none">
+      </label>
+
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button type="button" data-filter="all" class="l-chip shrink-0 px-gutter-md py-gutter-xs rounded-md bg-labour-accent text-on-labour-accent font-label text-label-sm">All</button>
+        <button type="button" data-filter="social" class="l-chip shrink-0 px-gutter-md py-gutter-xs rounded-md bg-labour-surface text-on-labour-surface border border-labour-accent/25 font-label text-label-sm">Social Security</button>
+        <button type="button" data-filter="pension" class="l-chip shrink-0 px-gutter-md py-gutter-xs rounded-md bg-labour-surface text-on-labour-surface border border-labour-accent/25 font-label text-label-sm">Pension</button>
+        <button type="button" data-filter="insurance" class="l-chip shrink-0 px-gutter-md py-gutter-xs rounded-md bg-labour-surface text-on-labour-surface border border-labour-accent/25 font-label text-label-sm">Insurance</button>
+      </div>
+
+      <section class="flex flex-col gap-gutter-md">
+        <article data-cat="social" class="l-card rounded-lg bg-labour-surface border border-labour-accent/30 p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="font-mono text-mono-sm text-labour-muted" data-design-text-token="mono-sm">SOCIAL SECURITY</span>
+              <h2 class="font-title text-title-md text-on-labour-surface" data-design-text-token="title-md">e-SHRAM Worker Registration</h2>
+            </div>
+            <button type="button" data-scheme="eshram" class="open-l-detail px-gutter-md py-gutter-xs rounded-md bg-labour-accent text-on-labour-accent font-label text-label-sm shrink-0">View Details</button>
+          </div>
+          <p class="font-body text-body-md text-labour-muted" data-design-text-token="body-md">Universal Account Number (UAN) for unorganised and construction workers.</p>
+        </article>
+
+        <article data-cat="pension" class="l-card rounded-lg bg-labour-surface border border-labour-accent/30 p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="font-mono text-mono-sm text-labour-muted" data-design-text-token="mono-sm">PENSION</span>
+              <h2 class="font-title text-title-md text-on-labour-surface" data-design-text-token="title-md">PM Shram Yogi Maandhan</h2>
+            </div>
+            <button type="button" data-scheme="pmsym" class="open-l-detail px-gutter-md py-gutter-xs rounded-md bg-labour-accent text-on-labour-accent font-label text-label-sm shrink-0">View Details</button>
+          </div>
+          <p class="font-body text-body-md text-labour-muted" data-design-text-token="body-md">Voluntary and contributory old-age pension scheme for unorganised workers.</p>
+        </article>
+
+        <article data-cat="insurance" class="l-card rounded-lg bg-labour-surface border border-labour-accent/30 p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="font-mono text-mono-sm text-labour-muted" data-design-text-token="mono-sm">INSURANCE &amp; MEDICAL</span>
+              <h2 class="font-title text-title-md text-on-labour-surface" data-design-text-token="title-md">ESIC Worker Health Cover</h2>
+            </div>
+            <button type="button" data-scheme="esic" class="open-l-detail px-gutter-md py-gutter-xs rounded-md bg-labour-accent text-on-labour-accent font-label text-label-sm shrink-0">View Details</button>
+          </div>
+          <p class="font-body text-body-md text-labour-muted" data-design-text-token="body-md">Medical care and cash benefits for insured workers and their families.</p>
+        </article>
+      </section>
+
+      <div id="l-empty" hidden class="rounded-lg bg-labour-surface border border-labour-accent/25 p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-headline-lg text-labour-muted" aria-hidden="true">search_off</span>
+        <p class="font-title text-title-md text-on-labour-surface" data-design-text-token="title-md">No matching schemes found</p>
+      </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="l-modal" hidden class="fixed inset-0 z-40 bg-background/80 flex items-end justify-center">
+      <div class="w-full max-w-[390px] max-h-[751px] overflow-y-auto rounded-t-xl bg-labour-surface border-t border-labour-accent/45 p-gutter-xl flex flex-col gap-gutter-md" data-stitch-vh="max-h-[751px]===max-h-[85vh]">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span id="l-dept" class="font-mono text-mono-sm text-labour-muted" data-design-text-token="mono-sm">MINISTRY</span>
+            <h2 id="l-title" class="font-headline text-headline-md text-on-labour-surface" data-design-text-token="headline-md">Scheme Details</h2>
+          </div>
+          <button id="l-close" type="button" aria-label="Close scheme details" class="w-10 h-10 rounded-md bg-labour-bg text-on-labour-surface flex items-center justify-center border border-labour-accent/30">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p id="l-desc" class="font-body text-body-md text-on-labour-surface" data-design-text-token="body-md"></p>
+        <div class="rounded-md bg-labour-bg p-gutter-md border border-labour-accent/20 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-labour-accent" data-design-text-token="label-sm">Eligibility &amp; Documents</span>
+          <p id="l-elig" class="font-body text-body-md text-labour-muted" data-design-text-token="body-md"></p>
+        </div>
+        <a id="l-link" href="https://eshram.gov.in" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-labour-accent text-on-labour-accent font-label text-label-lg">
+          <span data-design-text-token="label-lg">Official Apply Link</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+    </div>
+
+    <nav aria-label="Labour navigation" class="fixed bottom-0 w-full max-w-[390px] bg-labour-surface border-t border-labour-accent/25 px-gutter-sm py-gutter-sm grid grid-cols-4 gap-gutter-xs z-30">
+      <a href="../labour-home/LabourHome.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-labour-muted hover:text-on-labour-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../labour-schemes/LabourSchemes.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md bg-labour-surface-high text-labour-accent border border-labour-accent/35">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">description</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Schemes</span>
+      </a>
+      <a href="../labour-chatbot/LabourChatbot.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-labour-muted hover:text-on-labour-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">AI Chatbot</span>
+      </a>
+      <a href="../labour-expert-help/LabourExpertHelp.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-labour-muted hover:text-on-labour-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Expert Help</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const data = {
+        eshram: { dept: 'MINISTRY OF LABOUR & EMPLOYMENT', title: 'e-SHRAM Worker Registration', desc: 'Creates a national database of unorganised workers with a 12-digit UAN card.', elig: 'Unorganised workers aged 16-59. Required: Aadhaar, bank account, mobile number. Portal: eshram.gov.in', url: 'https://eshram.gov.in' },
+        pmsym: { dept: 'MINISTRY OF LABOUR & EMPLOYMENT', title: 'PM Shram Yogi Maandhan', desc: 'Contributory old-age pension scheme for unorganised sector workers.', elig: 'Unorganised workers aged 18-40. Portal: maandhan.in', url: 'https://maandhan.in' },
+        esic: { dept: 'EMPLOYEES STATE INSURANCE CORP', title: 'ESIC Worker Health Cover', desc: 'Provides medical, sickness, maternity, and disablement benefits.', elig: 'Registered employees in ESIC-covered establishments. Portal: esic.gov.in', url: 'https://www.esic.gov.in' }
+      };
+      const modal = document.getElementById('l-modal');
+      document.querySelectorAll('.open-l-detail').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const item = data[btn.getAttribute('data-scheme')];
+          if (!item) return;
+          document.getElementById('l-dept').textContent = item.dept;
+          document.getElementById('l-title').textContent = item.title;
+          document.getElementById('l-desc').textContent = item.desc;
+          document.getElementById('l-elig').textContent = item.elig;
+          document.getElementById('l-link').href = item.url;
+          modal.hidden = false;
+        });
+      });
+      document.getElementById('l-close').addEventListener('click', function () { modal.hidden = true; });
+
+      let active = 'all';
+      const cards = document.querySelectorAll('.l-card');
+      const search = document.getElementById('l-search');
+      const empty = document.getElementById('l-empty');
+      function filter() {
+        const q = (search.value || '').toLowerCase().trim();
+        let n = 0;
+        cards.forEach(function (c) {
+          const show = (active === 'all' || c.getAttribute('data-cat') === active) && (!q || c.textContent.toLowerCase().includes(q));
+          c.hidden = !show;
+          if (show) n++;
+        });
+        empty.hidden = n > 0;
+      }
+      document.querySelectorAll('.l-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          active = chip.getAttribute('data-filter');
+          document.querySelectorAll('.l-chip').forEach(function (c) {
+            c.className = 'l-chip shrink-0 px-gutter-md py-gutter-xs rounded-md bg-labour-surface text-on-labour-surface border border-labour-accent/25 font-label text-label-sm';
+          });
+          chip.className = 'l-chip shrink-0 px-gutter-md py-gutter-xs rounded-md bg-labour-accent text-on-labour-accent font-label text-label-sm';
+          filter();
+        });
+      });
+      search.addEventListener('input', filter);
+    })();
+  </script>
+
+
+</body></html>

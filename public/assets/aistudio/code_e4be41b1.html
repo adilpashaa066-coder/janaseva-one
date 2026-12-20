@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Labour Expert Help — JANASEVA ONE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#75FF9E',
+        'on-primary': '#003918',
+        'primary-container': '#00E676',
+        'on-primary-container': '#00210B',
+        'secondary': '#FFB1C1',
+        'on-secondary': '#66002A',
+        'tertiary': '#8DCDFF',
+        'on-tertiary': '#00344F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#0B0E14',
+        'on-background': '#E1E2EB',
+        'surface': '#10131A',
+        'surface-container-lowest': '#0B0E14',
+        'surface-container-low': '#161A23',
+        'surface-container': '#1D222D',
+        'surface-container-high': '#272D3B',
+        'on-surface': '#E1E2EB',
+        'on-surface-variant': '#A9ABB3',
+        'outline': '#5C6373',
+        'outline-variant': '#2E3442',
+        'farmer-bg': '#071A10',
+        'on-farmer-bg': '#E4F5E3',
+        'farmer-surface': '#0D2818',
+        'on-farmer-surface': '#E4F5E3',
+        'farmer-surface-high': '#143B24',
+        'farmer-accent': '#00E676',
+        'on-farmer-accent': '#003918',
+        'farmer-muted': '#85B896',
+        'women-bg': '#1D0818',
+        'on-women-bg': '#FFECEE',
+        'women-surface': '#2D0E26',
+        'on-women-surface': '#FFECEE',
+        'women-surface-high': '#3E1635',
+        'women-accent': '#FF4081',
+        'on-women-accent': '#1D0818',
+        'women-muted': '#E09CB6',
+        'business-bg': '#061326',
+        'on-business-bg': '#E6F2FF',
+        'business-surface': '#0C203D',
+        'on-business-surface': '#E6F2FF',
+        'business-surface-high': '#132E54',
+        'business-accent': '#00B0FF',
+        'on-business-accent': '#001E30',
+        'business-muted': '#88B4D9',
+        'labour-bg': '#0A0B0D',
+        'on-labour-bg': '#F1F5F9',
+        'labour-surface': '#16181D',
+        'on-labour-surface': '#F1F5F9',
+        'labour-surface-high': '#22252C',
+        'labour-accent': '#E2E8F0',
+        'on-labour-accent': '#0A0B0D',
+        'labour-muted': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-labour-bg font-body min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-[390px] min-h-[884px] bg-labour-bg flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-20 bg-labour-bg border-b border-labour-accent/20 px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-9 h-9 rounded-md bg-labour-surface-high border border-labour-accent/40 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md text-labour-accent" aria-hidden="true">engineering</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-title text-title-md text-on-labour-bg" data-design-text-token="title-md">Shramik Shield</span>
+          <span class="font-mono text-mono-sm text-labour-muted" data-design-text-token="mono-sm">Hubballi, Karnataka</span>
+        </div>
+      </div>
+      <a href="../category-selection/CategorySelection.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-labour-surface border border-labour-accent/30 text-labour-accent font-label text-label-sm hover:border-labour-accent transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">swap_horiz</span>
+        <span data-design-text-token="label-sm">Switch</span>
+      </a>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-md p-page-margin pb-24">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-on-labour-bg" data-design-text-token="headline-lg">Verified Worker Help</h1>
+        <p class="font-body text-body-md text-labour-muted text-pretty" data-design-text-token="body-md">
+          Direct call access to authorised labour welfare and social security helplines.
+        </p>
+      </div>
+
+      <article data-component-id="card-action-labour" data-component-type="card" data-component-variant="action" class="rounded-lg bg-labour-surface border border-labour-accent/30 p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-title text-title-md text-on-labour-surface" data-design-text-token="title-md">e-SHRAM National Helpline</h2>
+            <p class="font-body text-label-sm text-labour-accent" data-design-text-token="label-sm">Authorised Worker Support Desk</p>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-labour-accent shrink-0" aria-hidden="true">verified</span>
+        </header>
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="font-body text-body-md text-on-labour-surface" data-design-text-token="body-md">Department: Ministry of Labour &amp; Employment</p>
+          <p class="font-body text-label-sm text-labour-muted" data-design-text-token="label-sm">Expertise: e-SHRAM UAN card, welfare linkage &amp; worker support</p>
+          <p class="font-body text-label-sm text-labour-muted" data-design-text-token="label-sm">Service Area: All Districts (Toll-Free)</p>
+        </div>
+        <footer class="pt-gutter-sm border-t border-labour-accent/20 flex items-center justify-between gap-gutter-md">
+          <span class="font-mono text-mono-sm text-on-labour-surface tabular-nums" data-design-text-token="mono-sm">14434</span>
+          <a href="tel:14434" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-labour-accent text-on-labour-accent font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call Now</span>
+          </a>
+        </footer>
+      </article>
+
+      <article data-component-id="card-action-labour" data-component-type="card" data-component-variant="action" class="rounded-lg bg-labour-surface border border-labour-accent/30 p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-title text-title-md text-on-labour-surface" data-design-text-token="title-md">ESIC Medical Helpline</h2>
+            <p class="font-body text-label-sm text-labour-accent" data-design-text-token="label-sm">Worker Health &amp; Insurance Desk</p>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-labour-accent shrink-0" aria-hidden="true">verified</span>
+        </header>
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="font-body text-body-md text-on-labour-surface" data-design-text-token="body-md">Department: Employees&#39; State Insurance Corporation</p>
+          <p class="font-body text-label-sm text-labour-muted" data-design-text-token="label-sm">Expertise: ESIC card, hospital cashless care &amp; sickness benefits</p>
+          <p class="font-body text-label-sm text-labour-muted" data-design-text-token="label-sm">Service Area: Pan-India Toll-Free</p>
+        </div>
+        <footer class="pt-gutter-sm border-t border-labour-accent/20 flex items-center justify-between gap-gutter-md">
+          <span class="font-mono text-mono-sm text-on-labour-surface tabular-nums" data-design-text-token="mono-sm">1800-11-2526</span>
+          <a href="tel:1800112526" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-labour-accent text-on-labour-accent font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call Now</span>
+          </a>
+        </footer>
+      </article>
+    </main>
+
+    <nav aria-label="Labour navigation" class="fixed bottom-0 w-full max-w-[390px] bg-labour-surface border-t border-labour-accent/25 px-gutter-sm py-gutter-sm grid grid-cols-4 gap-gutter-xs z-30">
+      <a href="../labour-home/LabourHome.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-labour-muted hover:text-on-labour-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../labour-schemes/LabourSchemes.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-labour-muted hover:text-on-labour-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Schemes</span>
+      </a>
+      <a href="../labour-chatbot/LabourChatbot.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-labour-muted hover:text-on-labour-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">AI Chatbot</span>
+      </a>
+      <a href="../labour-expert-help/LabourExpertHelp.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md bg-labour-surface-high text-labour-accent border border-labour-accent/35">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">call</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Expert Help</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

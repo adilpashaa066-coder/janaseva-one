@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Citizen profile and saved preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the citizen" },
+        "fullName": { "type": "string", "description": "Full name of the citizen" },
+        "email": { "type": "string", "description": "Verified Google account email" },
+        "age": { "type": "integer", "description": "Citizen age (14-120)" },
+        "gender": { "type": "string", "enum": ["prefer_not", "male", "female", "other"] },
+        "occupation": { "type": "string", "enum": ["farmer", "women_shg", "msme", "labour"] },
+        "state": { "type": "string", "description": "Indian state" },
+        "district": { "type": "string", "description": "District name" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "kn", "hi"] },
+        "selectedCategory": { "type": "string", "enum": ["", "farmer", "women", "business", "labour"] },
+        "profileComplete": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Write with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Write with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "fullName", "age", "occupation", "state", "district", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "SavedScheme": {
+      "title": "SavedScheme",
+      "description": "User bookmarked government scheme reference.",
+      "type": "object",
+      "properties": {
+        "schemeId": { "type": "string" },
+        "category": { "type": "string", "enum": ["farmer", "women", "business", "labour"] },
+        "title": { "type": "string" },
+        "officialUrl": { "type": "string" },
+        "savedAt": { "type": "string", "format": "date-time", "description": "Write with FieldValue.serverTimestamp()" }
+      },
+      "required": ["schemeId", "category", "title", "officialUrl", "savedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Category-scoped AI assistant conversation turn.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["farmer", "women", "business", "labour"] },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "language": { "type": "string", "enum": ["en", "kn", "hi"] },
+        "sourceDomain": { "type": "string" },
+        "sourceUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Write with FieldValue.serverTimestamp()" }
+      },
+      "required": ["category", "role", "text", "language", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Welfare portal category metadata.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "enum": ["farmer", "women", "business", "labour"] },
+        "title": { "type": "string" },
+        "zoneLabel": { "type": "string" },
+        "description": { "type": "string" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "title", "zoneLabel", "description", "active"]
+    },
+    "Scheme": {
+      "title": "Scheme",
+      "description": "Admin-verified official government welfare scheme.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["farmer", "women", "business", "labour"] },
+        "subCategory": { "type": "string" },
+        "title": { "type": "string" },
+        "department": { "type": "string" },
+        "description": { "type": "string" },
+        "eligibility": { "type": "string" },
+        "benefits": { "type": "string" },
+        "documents": { "type": "string" },
+        "datesInfo": { "type": "string" },
+        "instructions": { "type": "string" },
+        "officialUrl": { "type": "string" },
+        "sourceDomain": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "upcoming", "closed", "verification_pending"] },
+        "lastVerifiedDate": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "subCategory", "title", "department", "description", "eligibility", "benefits", "officialUrl", "sourceDomain", "status", "lastVerifiedDate"]
+    },
+    "Expert": {
+      "title": "Expert",
+      "description": "Verified official helpline or department support desk for direct calling.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["farmer", "women", "business", "labour"] },
+        "name": { "type": "string" },
+        "designation": { "type": "string" },
+        "department": { "type": "string" },
+        "expertise": { "type": "string" },
+        "serviceArea": { "type": "string" },
+        "phone": { "type": "string" },
+        "verifiedSource": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "name", "designation", "department", "expertise", "serviceArea", "phone"]
+    },
+    "SchemeUpdateProposal": {
+      "title": "SchemeUpdateProposal",
+      "description": "AI-detected or proposed scheme update pending admin approval.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["farmer", "women", "business", "labour"] },
+        "schemeTitle": { "type": "string" },
+        "summary": { "type": "string" },
+        "sourceUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "schemeTitle", "summary", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "CitizenInquiry": {
+      "title": "CitizenInquiry",
+      "description": "Citizen support inquiry with optional AI-drafted reply pending admin approval.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "category": { "type": "string", "enum": ["farmer", "women", "business", "labour"] },
+        "question": { "type": "string" },
+        "draftReply": { "type": "string" },
+        "approvedReply": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "draft_ready", "replied"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "category", "question", "status", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Category-scoped official announcement or notification.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["all", "farmer", "women", "business", "labour"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "title", "body", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin action audit log.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "target": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "action", "target", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Citizen profile documents keyed by Auth UID." },
+    "/users/{userId}/savedSchemes/{schemeId}": { "schema": { "$ref": "#/entities/SavedScheme" }, "description": "Citizen saved scheme bookmarks." },
+    "/users/{userId}/chatMessages/{messageId}": { "schema": { "$ref": "#/entities/ChatMessage" }, "description": "Citizen AI chatbot conversation history." },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Four category portal definitions." },
+    "/schemes/{schemeId}": { "schema": { "$ref": "#/entities/Scheme" }, "description": "Verified official government schemes." },
+    "/experts/{expertId}": { "schema": { "$ref": "#/entities/Expert" }, "description": "Verified helpline and expert desks." },
+    "/schemeUpdates/{updateId}": { "schema": { "$ref": "#/entities/SchemeUpdateProposal" }, "description": "AI-proposed scheme updates requiring admin verification." },
+    "/inquiries/{inquiryId}": { "schema": { "$ref": "#/entities/CitizenInquiry" }, "description": "Citizen inquiries with admin-approved replies." },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "Official scheme notifications." },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable admin audit log records." }
+  }
+}

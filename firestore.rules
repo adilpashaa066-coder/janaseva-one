@@ -1,0 +1,318 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Shared Hardened Helpers ----
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidCategory(cat) {
+      return cat in ['farmer', 'women', 'business', 'labour'];
+    }
+
+    function isValidLanguage(lang) {
+      return lang in ['en', 'kn', 'hi'];
+    }
+
+    function isBootstrappedAdmin() {
+      return isSignedIn() &&
+             'email_verified' in request.auth.token &&
+             request.auth.token.email_verified == true &&
+             'email' in request.auth.token &&
+             request.auth.token.email == 'adilpashaa066@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() ||
+             (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    // ---- Validation Blueprints ----
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 100 &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 160)) &&
+             data.age is int && data.age >= 14 && data.age <= 120 &&
+             (!('gender' in data) || data.gender in ['prefer_not', 'male', 'female', 'other']) &&
+             data.occupation in ['farmer', 'women_shg', 'msme', 'labour'] &&
+             data.state is string && data.state.size() >= 2 && data.state.size() <= 80 &&
+             data.district is string && data.district.size() >= 1 && data.district.size() <= 80 &&
+             isValidLanguage(data.preferredLanguage) &&
+             (!('selectedCategory' in data) || data.selectedCategory in ['', 'farmer', 'women', 'business', 'labour']) &&
+             (!('profileComplete' in data) || data.profileComplete is bool) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSavedScheme(data) {
+      return data.schemeId is string && data.schemeId.size() >= 1 && data.schemeId.size() <= 128 &&
+             isValidCategory(data.category) &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.officialUrl is string && data.officialUrl.size() >= 8 && data.officialUrl.size() <= 500 &&
+             data.savedAt is timestamp && data.savedAt <= request.time;
+    }
+
+    function isValidChatMessage(data) {
+      return isValidCategory(data.category) &&
+             data.role in ['user', 'model'] &&
+             data.text is string && data.text.size() >= 1 && data.text.size() <= 6000 &&
+             isValidLanguage(data.language) &&
+             (!('sourceDomain' in data) || (data.sourceDomain is string && data.sourceDomain.size() <= 120)) &&
+             (!('sourceUrl' in data) || (data.sourceUrl is string && data.sourceUrl.size() <= 500)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidCategoryDoc(data) {
+      return isValidCategory(data.key) &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 100 &&
+             data.zoneLabel is string && data.zoneLabel.size() >= 1 && data.zoneLabel.size() <= 60 &&
+             data.description is string && data.description.size() >= 1 && data.description.size() <= 300 &&
+             data.active is bool &&
+             (!('updatedAt' in data) || (data.updatedAt is timestamp && data.updatedAt <= request.time));
+    }
+
+    function isValidScheme(data) {
+      return isValidCategory(data.category) &&
+             data.subCategory is string && data.subCategory.size() >= 1 && data.subCategory.size() <= 80 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.department is string && data.department.size() >= 1 && data.department.size() <= 200 &&
+             data.description is string && data.description.size() >= 1 && data.description.size() <= 1200 &&
+             data.eligibility is string && data.eligibility.size() >= 1 && data.eligibility.size() <= 1200 &&
+             data.benefits is string && data.benefits.size() >= 1 && data.benefits.size() <= 1200 &&
+             (!('documents' in data) || (data.documents is string && data.documents.size() <= 1000)) &&
+             (!('datesInfo' in data) || (data.datesInfo is string && data.datesInfo.size() <= 600)) &&
+             (!('instructions' in data) || (data.instructions is string && data.instructions.size() <= 1200)) &&
+             data.officialUrl is string && data.officialUrl.size() >= 8 && data.officialUrl.size() <= 500 &&
+             data.sourceDomain is string && data.sourceDomain.size() >= 3 && data.sourceDomain.size() <= 120 &&
+             data.status in ['open', 'upcoming', 'closed', 'verification_pending'] &&
+             data.lastVerifiedDate is string && data.lastVerifiedDate.size() >= 4 && data.lastVerifiedDate.size() <= 40 &&
+             (!('updatedAt' in data) || (data.updatedAt is timestamp && data.updatedAt <= request.time));
+    }
+
+    function isValidExpert(data) {
+      return isValidCategory(data.category) &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 140 &&
+             data.designation is string && data.designation.size() >= 1 && data.designation.size() <= 140 &&
+             data.department is string && data.department.size() >= 1 && data.department.size() <= 200 &&
+             data.expertise is string && data.expertise.size() >= 1 && data.expertise.size() <= 400 &&
+             data.serviceArea is string && data.serviceArea.size() >= 1 && data.serviceArea.size() <= 200 &&
+             data.phone is string && data.phone.size() >= 3 && data.phone.size() <= 30 &&
+             (!('verifiedSource' in data) || (data.verifiedSource is string && data.verifiedSource.size() <= 300)) &&
+             (!('updatedAt' in data) || (data.updatedAt is timestamp && data.updatedAt <= request.time));
+    }
+
+    function isValidSchemeUpdate(data) {
+      return isValidCategory(data.category) &&
+             data.schemeTitle is string && data.schemeTitle.size() >= 1 && data.schemeTitle.size() <= 160 &&
+             data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 2000 &&
+             (!('sourceUrl' in data) || (data.sourceUrl is string && data.sourceUrl.size() <= 500)) &&
+             data.status in ['pending', 'approved', 'rejected'] &&
+             data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidInquiry(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 100 &&
+             isValidCategory(data.category) &&
+             data.question is string && data.question.size() >= 3 && data.question.size() <= 1500 &&
+             (!('draftReply' in data) || (data.draftReply is string && data.draftReply.size() <= 3000)) &&
+             (!('approvedReply' in data) || (data.approvedReply is string && data.approvedReply.size() <= 3000)) &&
+             data.status in ['open', 'draft_ready', 'replied'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidNotification(data) {
+      return data.category in ['all', 'farmer', 'women', 'business', 'labour'] &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.body is string && data.body.size() >= 1 && data.body.size() <= 1000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidAuditLog(data) {
+      return data.actorUid is string && data.actorUid == request.auth.uid &&
+             (!('actorEmail' in data) || (data.actorEmail is string && data.actorEmail.size() <= 160)) &&
+             data.action is string && data.action.size() >= 1 && data.action.size() <= 120 &&
+             data.target is string && data.target.size() >= 1 && data.target.size() <= 200 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    // ---- Collection Security Rules ----
+
+    // Admins directory (client cannot self-assign admin role)
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin() && isValidId(adminUid);
+    }
+
+    // Citizen Profiles (PII isolated to owner or admin)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isValidId(userId) &&
+                       isOwner(userId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'fullName', 'age', 'occupation', 'state', 'district', 'preferredLanguage', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'fullName', 'email', 'age', 'gender', 'occupation', 'state', 'district', 'preferredLanguage', 'selectedCategory', 'profileComplete', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       (
+                         (isOwner(userId) &&
+                          incoming().userId == existing().userId &&
+                          incoming().createdAt == existing().createdAt &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'email', 'age', 'gender', 'occupation', 'state', 'district', 'preferredLanguage', 'selectedCategory', 'profileComplete', 'updatedAt'])) ||
+                         (isAdmin() &&
+                          incoming().userId == existing().userId &&
+                          incoming().createdAt == existing().createdAt)
+                       );
+
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+
+      // Saved schemes subcollection
+      match /savedSchemes/{schemeId} {
+        allow get: if isValidId(userId) && isValidId(schemeId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isValidId(userId) && isValidId(schemeId) &&
+                         isOwner(userId) &&
+                         incoming().keys().hasAll(['schemeId', 'category', 'title', 'officialUrl', 'savedAt']) &&
+                         incoming().keys().hasOnly(['schemeId', 'category', 'title', 'officialUrl', 'savedAt']) &&
+                         isValidSavedScheme(incoming());
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(schemeId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Chat messages subcollection
+      match /chatMessages/{messageId} {
+        allow get: if isValidId(userId) && isValidId(messageId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isValidId(userId) && isValidId(messageId) &&
+                         isOwner(userId) &&
+                         incoming().keys().hasAll(['category', 'role', 'text', 'language', 'createdAt']) &&
+                         incoming().keys().hasOnly(['category', 'role', 'text', 'language', 'sourceDomain', 'sourceUrl', 'createdAt']) &&
+                         isValidChatMessage(incoming());
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(messageId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // Categories (signed-in read; admin write)
+    match /categories/{categoryId} {
+      allow get: if isSignedIn() && isValidId(categoryId);
+      allow list: if isSignedIn();
+      allow create, update: if isAdmin() && isValidId(categoryId) && isValidCategoryDoc(incoming()) &&
+                               incoming().keys().hasOnly(['key', 'title', 'zoneLabel', 'description', 'active', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(categoryId);
+    }
+
+    // Verified Schemes (signed-in read; admin write)
+    match /schemes/{schemeId} {
+      allow get: if isSignedIn() && isValidId(schemeId);
+      allow list: if isSignedIn();
+      allow create, update: if isAdmin() && isValidId(schemeId) && isValidScheme(incoming()) &&
+                               incoming().keys().hasOnly(['category', 'subCategory', 'title', 'department', 'description', 'eligibility', 'benefits', 'documents', 'datesInfo', 'instructions', 'officialUrl', 'sourceDomain', 'status', 'lastVerifiedDate', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(schemeId);
+    }
+
+    // Verified Experts & Helplines (signed-in read; admin write)
+    match /experts/{expertId} {
+      allow get: if isSignedIn() && isValidId(expertId);
+      allow list: if isSignedIn();
+      allow create, update: if isAdmin() && isValidId(expertId) && isValidExpert(incoming()) &&
+                               incoming().keys().hasOnly(['category', 'name', 'designation', 'department', 'expertise', 'serviceArea', 'phone', 'verifiedSource', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(expertId);
+    }
+
+    // AI Proposed Scheme Updates (admin-only verification queue)
+    match /schemeUpdates/{updateId} {
+      allow get: if isAdmin() && isValidId(updateId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(updateId) &&
+                       incoming().keys().hasAll(['category', 'schemeTitle', 'summary', 'status', 'createdBy', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['category', 'schemeTitle', 'summary', 'sourceUrl', 'status', 'createdBy', 'createdAt', 'updatedAt']) &&
+                       incoming().status == 'pending' &&
+                       isValidSchemeUpdate(incoming());
+      allow update: if isAdmin() && isValidId(updateId) &&
+                       isValidSchemeUpdate(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['status', 'summary', 'sourceUrl', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(updateId);
+    }
+
+    // Citizen Inquiries (user creates own & reads own; admin manages & approves AI replies)
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+
+      allow create: if isValidId(inquiryId) &&
+                       isSignedIn() &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().status == 'open' &&
+                       incoming().keys().hasAll(['userId', 'userName', 'category', 'question', 'status', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'userName', 'category', 'question', 'status', 'createdAt', 'updatedAt']) &&
+                       isValidInquiry(incoming());
+
+      allow update: if isValidId(inquiryId) &&
+                       isAdmin() &&
+                       isValidInquiry(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['draftReply', 'approvedReply', 'status', 'updatedAt']);
+
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+
+    // Notifications (signed-in read; admin write)
+    match /notifications/{notificationId} {
+      allow get: if isSignedIn() && isValidId(notificationId);
+      allow list: if isSignedIn();
+      allow create: if isAdmin() && isValidId(notificationId) &&
+                       incoming().keys().hasAll(['category', 'title', 'body', 'createdAt']) &&
+                       incoming().keys().hasOnly(['category', 'title', 'body', 'createdAt']) &&
+                       isValidNotification(incoming());
+      allow update: if isAdmin() && isValidId(notificationId) &&
+                       isValidNotification(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['category', 'title', 'body']);
+      allow delete: if isAdmin() && isValidId(notificationId);
+    }
+
+    // Audit Logs (immutable append-only by admins)
+    match /auditLogs/{logId} {
+      allow get: if isAdmin() && isValidId(logId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(logId) &&
+                       incoming().keys().hasAll(['actorUid', 'action', 'target', 'createdAt']) &&
+                       incoming().keys().hasOnly(['actorUid', 'actorEmail', 'action', 'target', 'createdAt']) &&
+                       isValidAuditLog(incoming());
+      allow update, delete: if false;
+    }
+  }
+}

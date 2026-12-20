@@ -1,0 +1,446 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Schemes — JANASEVA ONE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#75FF9E',
+        'on-primary': '#003918',
+        'primary-container': '#00E676',
+        'on-primary-container': '#00210B',
+        'secondary': '#FFB1C1',
+        'on-secondary': '#66002A',
+        'tertiary': '#8DCDFF',
+        'on-tertiary': '#00344F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#0B0E14',
+        'on-background': '#E1E2EB',
+        'surface': '#10131A',
+        'surface-container-lowest': '#0B0E14',
+        'surface-container-low': '#161A23',
+        'surface-container': '#1D222D',
+        'surface-container-high': '#272D3B',
+        'on-surface': '#E1E2EB',
+        'on-surface-variant': '#A9ABB3',
+        'outline': '#5C6373',
+        'outline-variant': '#2E3442',
+        'farmer-bg': '#071A10',
+        'on-farmer-bg': '#E4F5E3',
+        'farmer-surface': '#0D2818',
+        'on-farmer-surface': '#E4F5E3',
+        'farmer-surface-high': '#143B24',
+        'farmer-accent': '#00E676',
+        'on-farmer-accent': '#003918',
+        'farmer-muted': '#85B896',
+        'women-bg': '#1D0818',
+        'on-women-bg': '#FFECEE',
+        'women-surface': '#2D0E26',
+        'on-women-surface': '#FFECEE',
+        'women-surface-high': '#3E1635',
+        'women-accent': '#FF4081',
+        'on-women-accent': '#1D0818',
+        'women-muted': '#E09CB6',
+        'business-bg': '#061326',
+        'on-business-bg': '#E6F2FF',
+        'business-surface': '#0C203D',
+        'on-business-surface': '#E6F2FF',
+        'business-surface-high': '#132E54',
+        'business-accent': '#00B0FF',
+        'on-business-accent': '#001E30',
+        'business-muted': '#88B4D9',
+        'labour-bg': '#0A0B0D',
+        'on-labour-bg': '#F1F5F9',
+        'labour-surface': '#16181D',
+        'on-labour-surface': '#F1F5F9',
+        'labour-surface-high': '#22252C',
+        'labour-accent': '#E2E8F0',
+        'on-labour-accent': '#0A0B0D',
+        'labour-muted': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-farmer-bg font-body min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-[390px] min-h-[884px] bg-farmer-bg flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Persistent Farmer Zone Top App Bar (Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-farmer-bg border-b border-farmer-accent/20 px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-9 h-9 rounded-md bg-farmer-surface-high border border-farmer-accent/40 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md text-farmer-accent" aria-hidden="true">agriculture</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-title text-title-md text-on-farmer-bg" data-design-text-token="title-md">Farmer Zone</span>
+          <span class="font-mono text-mono-sm text-farmer-muted" data-design-text-token="mono-sm">Mandya, Karnataka</span>
+        </div>
+      </div>
+      <a href="../category-selection/CategorySelection.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-farmer-surface border border-farmer-accent/30 text-farmer-accent font-label text-label-sm hover:border-farmer-accent transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">swap_horiz</span>
+        <span data-design-text-token="label-sm">Switch</span>
+      </a>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-md p-page-margin pb-24">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-on-farmer-bg" data-design-text-token="headline-lg">Agriculture Schemes</h1>
+        <p class="font-body text-body-md text-farmer-muted" data-design-text-token="body-md">Verified central and state farming programmes.</p>
+      </div>
+
+      <!-- Search Bar -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center">
+        <span aria-hidden="true" class="material-symbols-outlined text-title-md text-farmer-muted absolute left-gutter-md">search</span>
+        <input id="scheme-search" type="search" placeholder="Search crop, seed, machinery, dairy..." class="w-full rounded-md bg-farmer-surface border border-farmer-accent/30 pl-10 pr-gutter-lg py-gutter-md font-body text-body-md text-on-farmer-surface placeholder:text-farmer-muted focus:border-farmer-accent focus:ring-1 focus:ring-farmer-accent focus:outline-none">
+      </label>
+
+      <!-- Filter Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button type="button" data-filter="all" class="filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-farmer-accent text-on-farmer-accent font-label text-label-sm">
+          <span data-design-text-token="label-sm">All</span>
+        </button>
+        <button type="button" data-filter="subsidy" class="filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-farmer-surface text-on-farmer-surface border border-farmer-accent/30 font-label text-label-sm">
+          <span data-design-text-token="label-sm">Crop Subsidies</span>
+        </button>
+        <button type="button" data-filter="seeds" class="filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-farmer-surface text-on-farmer-surface border border-farmer-accent/30 font-label text-label-sm">
+          <span data-design-text-token="label-sm">Seeds &amp; Fertiliser</span>
+        </button>
+        <button type="button" data-filter="irrigation" class="filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-farmer-surface text-on-farmer-surface border border-farmer-accent/30 font-label text-label-sm">
+          <span data-design-text-token="label-sm">Irrigation</span>
+        </button>
+        <button type="button" data-filter="machinery" class="filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-farmer-surface text-on-farmer-surface border border-farmer-accent/30 font-label text-label-sm">
+          <span data-design-text-token="label-sm">Machinery</span>
+        </button>
+        <button type="button" data-filter="insurance" class="filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-farmer-surface text-on-farmer-surface border border-farmer-accent/30 font-label text-label-sm">
+          <span data-design-text-token="label-sm">Crop Insurance</span>
+        </button>
+        <button type="button" data-filter="dairy" class="filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-farmer-surface text-on-farmer-surface border border-farmer-accent/30 font-label text-label-sm">
+          <span data-design-text-token="label-sm">Dairy &amp; Livestock</span>
+        </button>
+      </div>
+
+      <!-- Scheme List -->
+      <section id="scheme-list" class="flex flex-col gap-gutter-md">
+        <!-- Scheme 1 -->
+        <article data-cat="subsidy" class="scheme-card rounded-lg bg-farmer-surface border border-farmer-accent/30 p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="font-mono text-mono-sm text-farmer-accent" data-design-text-token="mono-sm">CROP SUBSIDY</span>
+              <h2 class="font-title text-title-md text-on-farmer-surface" data-design-text-token="title-md">PM-KISAN Samman Nidhi</h2>
+            </div>
+            <button type="button" class="open-detail px-gutter-md py-gutter-xs rounded-md bg-farmer-accent text-on-farmer-accent font-label text-label-sm shrink-0" data-scheme="pmkisan">
+              <span data-design-text-token="label-sm">View Details</span>
+            </button>
+          </div>
+          <p class="font-body text-body-md text-farmer-muted" data-design-text-token="body-md">Ministry of Agriculture &amp; Farmers Welfare • Direct Benefit Transfer support.</p>
+        </article>
+
+        <!-- Scheme 2 -->
+        <article data-cat="irrigation" class="scheme-card rounded-lg bg-farmer-surface border border-farmer-accent/30 p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="font-mono text-mono-sm text-farmer-accent" data-design-text-token="mono-sm">IRRIGATION</span>
+              <h2 class="font-title text-title-md text-on-farmer-surface" data-design-text-token="title-md">PM Krishi Sinchayee Yojana</h2>
+            </div>
+            <button type="button" class="open-detail px-gutter-md py-gutter-xs rounded-md bg-farmer-accent text-on-farmer-accent font-label text-label-sm shrink-0" data-scheme="pmksy">
+              <span data-design-text-token="label-sm">View Details</span>
+            </button>
+          </div>
+          <p class="font-body text-body-md text-farmer-muted" data-design-text-token="body-md">Micro-irrigation &amp; drip water conservation assistance for farms.</p>
+        </article>
+
+        <!-- Scheme 3 -->
+        <article data-cat="insurance" class="scheme-card rounded-lg bg-farmer-surface border border-farmer-accent/30 p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="font-mono text-mono-sm text-farmer-accent" data-design-text-token="mono-sm">CROP INSURANCE</span>
+              <h2 class="font-title text-title-md text-on-farmer-surface" data-design-text-token="title-md">PM Fasal Bima Yojana</h2>
+            </div>
+            <button type="button" class="open-detail px-gutter-md py-gutter-xs rounded-md bg-farmer-accent text-on-farmer-accent font-label text-label-sm shrink-0" data-scheme="pmfby">
+              <span data-design-text-token="label-sm">View Details</span>
+            </button>
+          </div>
+          <p class="font-body text-body-md text-farmer-muted" data-design-text-token="body-md">Crop yield protection against natural calamities, pests, and weather risks.</p>
+        </article>
+
+        <!-- Scheme 4 -->
+        <article data-cat="machinery" class="scheme-card rounded-lg bg-farmer-surface border border-farmer-accent/30 p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="font-mono text-mono-sm text-farmer-accent" data-design-text-token="mono-sm">MACHINERY</span>
+              <h2 class="font-title text-title-md text-on-farmer-surface" data-design-text-token="title-md">Farm Mechanization (SMAM)</h2>
+            </div>
+            <button type="button" class="open-detail px-gutter-md py-gutter-xs rounded-md bg-farmer-accent text-on-farmer-accent font-label text-label-sm shrink-0" data-scheme="smam">
+              <span data-design-text-token="label-sm">View Details</span>
+            </button>
+          </div>
+          <p class="font-body text-body-md text-farmer-muted" data-design-text-token="body-md">Support for tractors, power tillers, and custom hiring centres.</p>
+        </article>
+
+        <!-- Scheme 5 -->
+        <article data-cat="seeds" class="scheme-card rounded-lg bg-farmer-surface border border-farmer-accent/30 p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="font-mono text-mono-sm text-farmer-accent" data-design-text-token="mono-sm">SEEDS &amp; SOIL</span>
+              <h2 class="font-title text-title-md text-on-farmer-surface" data-design-text-token="title-md">Soil Health Card &amp; Seeds</h2>
+            </div>
+            <button type="button" class="open-detail px-gutter-md py-gutter-xs rounded-md bg-farmer-accent text-on-farmer-accent font-label text-label-sm shrink-0" data-scheme="shc">
+              <span data-design-text-token="label-sm">View Details</span>
+            </button>
+          </div>
+          <p class="font-body text-body-md text-farmer-muted" data-design-text-token="body-md">Soil nutrient testing and balanced fertiliser advisory for higher yield.</p>
+        </article>
+
+        <!-- Scheme 6 -->
+        <article data-cat="dairy" class="scheme-card rounded-lg bg-farmer-surface border border-farmer-accent/30 p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="font-mono text-mono-sm text-farmer-accent" data-design-text-token="mono-sm">DAIRY &amp; LIVESTOCK</span>
+              <h2 class="font-title text-title-md text-on-farmer-surface" data-design-text-token="title-md">National Livestock Mission</h2>
+            </div>
+            <button type="button" class="open-detail px-gutter-md py-gutter-xs rounded-md bg-farmer-accent text-on-farmer-accent font-label text-label-sm shrink-0" data-scheme="nlm">
+              <span data-design-text-token="label-sm">View Details</span>
+            </button>
+          </div>
+          <p class="font-body text-body-md text-farmer-muted" data-design-text-token="body-md">Department of Animal Husbandry &amp; Dairying support for livestock units.</p>
+        </article>
+      </section>
+
+      <!-- Empty State -->
+      <div id="empty-state" hidden class="rounded-lg bg-farmer-surface border border-farmer-accent/20 p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-headline-lg text-farmer-muted" aria-hidden="true">search_off</span>
+        <p class="font-title text-title-md text-on-farmer-surface" data-design-text-token="title-md">No matching schemes found</p>
+        <p class="font-body text-body-md text-farmer-muted" data-design-text-token="body-md">Try another keyword or clear your category filter.</p>
+      </div>
+    </main>
+
+    <!-- Scheme Details Modal Sheet -->
+    <div id="detail-modal" hidden class="fixed inset-0 z-40 bg-background/80 flex items-end justify-center">
+      <div class="w-full max-w-[390px] max-h-[751px] overflow-y-auto rounded-t-xl bg-farmer-surface border-t border-farmer-accent/50 p-gutter-xl flex flex-col gap-gutter-md" data-stitch-vh="max-h-[751px]===max-h-[85vh]">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span id="modal-dept" class="font-mono text-mono-sm text-farmer-accent" data-design-text-token="mono-sm">MINISTRY OF AGRICULTURE</span>
+            <h2 id="modal-title" class="font-headline text-headline-md text-on-farmer-surface" data-design-text-token="headline-md">Scheme Details</h2>
+          </div>
+          <button id="close-modal" type="button" aria-label="Close scheme details" class="w-10 h-10 rounded-md bg-farmer-bg text-on-farmer-surface flex items-center justify-center border border-farmer-accent/30">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p id="modal-desc" class="font-body text-body-md text-on-farmer-surface" data-design-text-token="body-md"></p>
+        <div class="rounded-md bg-farmer-bg p-gutter-md flex flex-col gap-gutter-xs border border-farmer-accent/20">
+          <span class="font-label text-label-sm text-farmer-accent" data-design-text-token="label-sm">Eligibility &amp; Documents</span>
+          <p id="modal-elig" class="font-body text-body-md text-farmer-muted" data-design-text-token="body-md"></p>
+        </div>
+        <div class="rounded-md bg-farmer-bg p-gutter-md flex flex-col gap-gutter-xs border border-farmer-accent/20">
+          <span class="font-label text-label-sm text-farmer-accent" data-design-text-token="label-sm">Application Dates &amp; Official Portal</span>
+          <p id="modal-dates" class="font-body text-body-md text-farmer-muted" data-design-text-token="body-md"></p>
+        </div>
+        <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+          <button id="save-scheme-btn" type="button" class="px-gutter-lg py-gutter-md rounded-md bg-farmer-bg border border-farmer-accent/40 text-farmer-accent font-label text-label-sm">
+            <span data-design-text-token="label-sm">Save</span>
+          </button>
+          <a id="modal-link" href="https://pmkisan.gov.in" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-farmer-accent text-on-farmer-accent font-label text-label-lg">
+            <span data-design-text-token="label-lg">Official Apply Link</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Farmer Category Bottom Navigation (Shell Parity) -->
+    <nav aria-label="Farmer navigation" class="fixed bottom-0 w-full max-w-[390px] bg-farmer-surface border-t border-farmer-accent/30 px-gutter-sm py-gutter-sm grid grid-cols-4 gap-gutter-xs z-30">
+      <a href="../farmer-home/FarmerHome.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-farmer-muted hover:text-on-farmer-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../farmer-schemes/FarmerSchemes.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md bg-farmer-surface-high text-farmer-accent">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">description</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Schemes</span>
+      </a>
+      <a href="../farmer-chatbot/FarmerChatbot.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-farmer-muted hover:text-on-farmer-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">AI Chatbot</span>
+      </a>
+      <a href="../farmer-expert-help/FarmerExpertHelp.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-farmer-muted hover:text-on-farmer-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Expert Help</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const schemeData = {
+        pmkisan: {
+          dept: 'MINISTRY OF AGRICULTURE & FARMERS WELFARE',
+          title: 'PM-KISAN Samman Nidhi',
+          desc: 'Central sector scheme supporting landholding farmer families via Direct Benefit Transfer.',
+          elig: 'Check official portal for landholding criteria. Required: Aadhaar, land record, bank account.',
+          dates: 'Ongoing registration via official portal or local CSC/Revenue office. Portal: pmkisan.gov.in',
+          url: 'https://pmkisan.gov.in'
+        },
+        pmksy: {
+          dept: 'DEPARTMENT OF AGRICULTURE & FARMERS WELFARE',
+          title: 'PM Krishi Sinchayee Yojana',
+          desc: 'Promotes micro-irrigation (drip and sprinkler systems) for water-use efficiency.',
+          elig: 'Verify state horticulture/agriculture department norms. Required: Aadhaar, land RTC, bank passbook.',
+          dates: 'State-wise annual window announced on official portal. Portal: pmksy.gov.in',
+          url: 'https://pmksy.gov.in'
+        },
+        pmfby: {
+          dept: 'MINISTRY OF AGRICULTURE & FARMERS WELFARE',
+          title: 'PM Fasal Bima Yojana',
+          desc: 'Crop insurance coverage against non-preventable natural risks from sowing to post-harvest.',
+          elig: 'Open to loanee and non-loanee farmers cultivating notified crops. Required: Aadhaar, land & sowing proof.',
+          dates: 'Seasonal Kharif & Rabi cut-off dates published per district on pmfby.gov.in',
+          url: 'https://pmfby.gov.in'
+        },
+        smam: {
+          dept: 'MINISTRY OF AGRICULTURE & FARMERS WELFARE',
+          title: 'Farm Mechanization (SMAM)',
+          desc: 'Financial assistance for agricultural machinery, tools, and custom hiring centres.',
+          elig: 'Individual farmers, FPOs, and cooperatives per state norms. Required: Aadhaar, land record, quotation.',
+          dates: 'Apply through State Agriculture portal or agrimachinery.nic.in',
+          url: 'https://agrimachinery.nic.in'
+        },
+        shc: {
+          dept: 'DEPARTMENT OF AGRICULTURE & FARMERS WELFARE',
+          title: 'Soil Health Card & Seeds',
+          desc: 'Provides crop-wise soil nutrient status and fertiliser recommendations.',
+          elig: 'All farmers via local Krishi Vigyan Kendra or Raitha Samparka Kendra.',
+          dates: 'Year-round soil testing access. Portal: soilhealth.dac.gov.in',
+          url: 'https://soilhealth.dac.gov.in'
+        },
+        nlm: {
+          dept: 'DEPARTMENT OF ANIMAL HUSBANDRY & DAIRYING',
+          title: 'National Livestock Mission',
+          desc: 'Supports poultry, sheep, goat, piggery, and fodder entrepreneurship.',
+          elig: 'Farmers, FPOs, SHGs, and entrepreneurs per official guidelines. Portal: nlm.udyamimitra.in',
+          dates: 'Check official portal for active state submission windows.',
+          url: 'https://nlm.udyamimitra.in'
+        }
+      };
+
+      const modal = document.getElementById('detail-modal');
+      document.querySelectorAll('.open-detail').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const item = schemeData[btn.getAttribute('data-scheme')];
+          if (!item) return;
+          document.getElementById('modal-dept').textContent = item.dept;
+          document.getElementById('modal-title').textContent = item.title;
+          document.getElementById('modal-desc').textContent = item.desc;
+          document.getElementById('modal-elig').textContent = item.elig;
+          document.getElementById('modal-dates').textContent = item.dates;
+          document.getElementById('modal-link').href = item.url;
+          modal.hidden = false;
+        });
+      });
+
+      document.getElementById('close-modal').addEventListener('click', function () {
+        modal.hidden = true;
+      });
+
+      const saveBtn = document.getElementById('save-scheme-btn');
+      saveBtn.addEventListener('click', function () {
+        saveBtn.querySelector('span').textContent = 'Saved ✓';
+      });
+
+      let activeFilter = 'all';
+      const cards = document.querySelectorAll('.scheme-card');
+      const searchInput = document.getElementById('scheme-search');
+      const emptyState = document.getElementById('empty-state');
+
+      function applyFilters() {
+        const q = (searchInput.value || '').toLowerCase().trim();
+        let visibleCount = 0;
+        cards.forEach(function (card) {
+          const matchesCat = activeFilter === 'all' || card.getAttribute('data-cat') === activeFilter;
+          const matchesText = !q || card.textContent.toLowerCase().includes(q);
+          const show = matchesCat && matchesText;
+          card.hidden = !show;
+          if (show) visibleCount++;
+        });
+        emptyState.hidden = visibleCount > 0;
+      }
+
+      document.querySelectorAll('.filter-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeFilter = chip.getAttribute('data-filter');
+          document.querySelectorAll('.filter-chip').forEach(function (c) {
+            c.className = 'filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-farmer-surface text-on-farmer-surface border border-farmer-accent/30 font-label text-label-sm';
+          });
+          chip.className = 'filter-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-farmer-accent text-on-farmer-accent font-label text-label-sm';
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
+
+
+</body></html>

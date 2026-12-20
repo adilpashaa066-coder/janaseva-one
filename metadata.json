@@ -1,0 +1,6 @@
+{
+  "name": "Janaseva One",
+  "description": "Your Gateway to Government Benefits — dedicated welfare portals, verified schemes, multilingual AI guidance, and direct expert helplines across Agriculture, Women Empowerment, MSME, and Labour Welfare.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

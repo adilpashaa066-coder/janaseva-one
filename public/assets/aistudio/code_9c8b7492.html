@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Women AI Chatbot — JANASEVA ONE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#75FF9E',
+        'on-primary': '#003918',
+        'primary-container': '#00E676',
+        'on-primary-container': '#00210B',
+        'secondary': '#FFB1C1',
+        'on-secondary': '#66002A',
+        'tertiary': '#8DCDFF',
+        'on-tertiary': '#00344F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#0B0E14',
+        'on-background': '#E1E2EB',
+        'surface': '#10131A',
+        'surface-container-lowest': '#0B0E14',
+        'surface-container-low': '#161A23',
+        'surface-container': '#1D222D',
+        'surface-container-high': '#272D3B',
+        'on-surface': '#E1E2EB',
+        'on-surface-variant': '#A9ABB3',
+        'outline': '#5C6373',
+        'outline-variant': '#2E3442',
+        'farmer-bg': '#071A10',
+        'on-farmer-bg': '#E4F5E3',
+        'farmer-surface': '#0D2818',
+        'on-farmer-surface': '#E4F5E3',
+        'farmer-surface-high': '#143B24',
+        'farmer-accent': '#00E676',
+        'on-farmer-accent': '#003918',
+        'farmer-muted': '#85B896',
+        'women-bg': '#1D0818',
+        'on-women-bg': '#FFECEE',
+        'women-surface': '#2D0E26',
+        'on-women-surface': '#FFECEE',
+        'women-surface-high': '#3E1635',
+        'women-accent': '#FF4081',
+        'on-women-accent': '#1D0818',
+        'women-muted': '#E09CB6',
+        'business-bg': '#061326',
+        'on-business-bg': '#E6F2FF',
+        'business-surface': '#0C203D',
+        'on-business-surface': '#E6F2FF',
+        'business-surface-high': '#132E54',
+        'business-accent': '#00B0FF',
+        'on-business-accent': '#001E30',
+        'business-muted': '#88B4D9',
+        'labour-bg': '#0A0B0D',
+        'on-labour-bg': '#F1F5F9',
+        'labour-surface': '#16181D',
+        'on-labour-surface': '#F1F5F9',
+        'labour-surface-high': '#22252C',
+        'labour-accent': '#E2E8F0',
+        'on-labour-accent': '#0A0B0D',
+        'labour-muted': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-women-bg font-body min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-[390px] min-h-[884px] bg-women-bg flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Persistent Women Zone Top Bar -->
+    <header class="sticky top-0 z-20 bg-women-bg border-b border-women-accent/25 px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-9 h-9 rounded-full bg-women-surface-high border border-women-accent/50 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md text-women-accent" aria-hidden="true">diversity_3</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-title text-title-md text-on-women-bg" data-design-text-token="title-md">Shakti Zone</span>
+          <span class="font-mono text-mono-sm text-women-muted" data-design-text-token="mono-sm">Mysuru, Karnataka</span>
+        </div>
+      </div>
+      <a href="../category-selection/CategorySelection.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-women-surface border border-women-accent/35 text-women-accent font-label text-label-sm hover:border-women-accent transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">swap_horiz</span>
+        <span data-design-text-token="label-sm">Switch</span>
+      </a>
+    </header>
+
+    <!-- AI Header Strip -->
+    <div class="px-page-margin py-gutter-sm bg-women-surface border-b border-women-accent/20 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-2.5 h-2.5 rounded-full bg-women-accent shadow-[0_0_8px_rgba(255,64,129,0.8)]" aria-hidden="true"></span>
+        <span class="font-label text-label-sm text-on-women-surface" data-design-text-token="label-sm">Gemini Shakti Assistant</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" class="w-lang px-gutter-sm py-gutter-xs rounded-full bg-women-accent text-on-women-accent font-label text-label-sm">EN</button>
+        <button type="button" class="w-lang px-gutter-sm py-gutter-xs rounded-full bg-women-bg text-women-muted border border-women-accent/25 font-label text-label-sm">ಕನ್ನಡ</button>
+        <button type="button" class="w-lang px-gutter-sm py-gutter-xs rounded-full bg-women-bg text-women-muted border border-women-accent/25 font-label text-label-sm">हिन्दी</button>
+      </div>
+    </div>
+
+    <main id="w-chat-feed" class="flex-1 flex flex-col gap-gutter-md p-page-margin pb-40 overflow-y-auto">
+      <div class="rounded-xl rounded-tl-sm bg-women-surface border border-women-accent/30 p-gutter-md flex flex-col gap-gutter-xs max-w-[88%]">
+        <span class="font-mono text-mono-sm text-women-accent" data-design-text-token="mono-sm">GEMINI AI • WOMEN SCHEMES</span>
+        <p class="font-body text-body-md text-on-women-surface text-pretty" data-design-text-token="body-md">
+          Namaskara! Ask in English, ಕನ್ನಡ, or हिन्दी about Self-Help Group loans, skill training, or women entrepreneurship programmes.
+        </p>
+      </div>
+
+      <div class="self-end rounded-xl rounded-tr-sm bg-women-accent text-on-women-accent p-gutter-md max-w-[85%]">
+        <p class="font-body text-body-md" data-design-text-token="body-md">How can our SHG apply for DAY-NRLM support?</p>
+      </div>
+
+      <div class="rounded-xl rounded-tl-sm bg-women-surface border border-women-accent/30 p-gutter-md flex flex-col gap-gutter-sm max-w-[90%]">
+        <p class="font-body text-body-md text-on-women-surface text-pretty" data-design-text-token="body-md">
+          Your Self-Help Group can register through your Gram Panchayat or Block Mission Management Unit under NRLM with member Aadhaar and group bank account details.
+        </p>
+        <div class="pt-gutter-xs border-t border-women-accent/20 flex items-center justify-between gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-women-muted" data-design-text-token="mono-sm">Source: aajeevika.gov.in</span>
+          <a href="../women-schemes/WomenSchemes.html" class="font-label text-label-sm text-women-accent" data-design-text-token="label-sm">Open Scheme →</a>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+        <span class="font-label text-label-sm text-women-muted" data-design-text-token="label-sm">Suggested Questions</span>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" class="w-suggest px-gutter-md py-gutter-xs rounded-full bg-women-surface border border-women-accent/30 text-on-women-surface font-label text-label-sm">Stand-Up India eligibility?</button>
+          <button type="button" class="w-suggest px-gutter-md py-gutter-xs rounded-full bg-women-surface border border-women-accent/30 text-on-women-surface font-label text-label-sm">Skill training centres near me?</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Chat Input Bar -->
+    <div class="fixed bottom-[72px] w-full max-w-[390px] bg-women-bg border-t border-women-accent/25 px-page-margin py-gutter-sm flex items-center gap-gutter-sm z-30">
+      <button type="button" aria-label="Voice input" class="w-11 h-11 rounded-full bg-women-surface border border-women-accent/40 text-women-accent flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+      </button>
+      <input id="w-chat-input" type="text" placeholder="Ask about women schemes..." class="flex-1 rounded-full bg-women-surface border border-women-accent/30 px-gutter-md py-gutter-sm font-body text-body-md text-on-women-surface placeholder:text-women-muted focus:border-women-accent focus-visible:ring-2 focus-visible:ring-women-accent focus:outline-none">
+      <button id="w-send" type="button" aria-label="Send message" class="w-11 h-11 rounded-full bg-women-accent text-on-women-accent flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+      </button>
+    </div>
+
+    <!-- Women Category Bottom Nav -->
+    <nav aria-label="Women navigation" class="fixed bottom-0 w-full max-w-[390px] bg-women-surface border-t border-women-accent/35 px-gutter-sm py-gutter-sm grid grid-cols-4 gap-gutter-xs z-30">
+      <a href="../women-home/WomenHome.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-full text-women-muted hover:text-on-women-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../women-schemes/WomenSchemes.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-full text-women-muted hover:text-on-women-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Schemes</span>
+      </a>
+      <a href="../women-chatbot/WomenChatbot.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-full bg-women-surface-high text-women-accent">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">smart_toy</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">AI Chatbot</span>
+      </a>
+      <a href="../women-expert-help/WomenExpertHelp.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-full text-women-muted hover:text-on-women-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Expert Help</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

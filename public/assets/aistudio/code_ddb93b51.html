@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JANASEVA ONE — Citizen Profile Setup</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#75FF9E',
+        'on-primary': '#003918',
+        'primary-container': '#00E676',
+        'on-primary-container': '#00210B',
+        'secondary': '#FFB1C1',
+        'on-secondary': '#66002A',
+        'tertiary': '#8DCDFF',
+        'on-tertiary': '#00344F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#0B0E14',
+        'on-background': '#E1E2EB',
+        'surface': '#10131A',
+        'surface-container-lowest': '#0B0E14',
+        'surface-container-low': '#161A23',
+        'surface-container': '#1D222D',
+        'surface-container-high': '#272D3B',
+        'on-surface': '#E1E2EB',
+        'on-surface-variant': '#A9ABB3',
+        'outline': '#5C6373',
+        'outline-variant': '#2E3442',
+        'farmer-bg': '#071A10',
+        'on-farmer-bg': '#E4F5E3',
+        'farmer-surface': '#0D2818',
+        'on-farmer-surface': '#E4F5E3',
+        'farmer-surface-high': '#143B24',
+        'farmer-accent': '#00E676',
+        'on-farmer-accent': '#003918',
+        'farmer-muted': '#85B896',
+        'women-bg': '#1D0818',
+        'on-women-bg': '#FFECEE',
+        'women-surface': '#2D0E26',
+        'on-women-surface': '#FFECEE',
+        'women-surface-high': '#3E1635',
+        'women-accent': '#FF4081',
+        'on-women-accent': '#1D0818',
+        'women-muted': '#E09CB6',
+        'business-bg': '#061326',
+        'on-business-bg': '#E6F2FF',
+        'business-surface': '#0C203D',
+        'on-business-surface': '#E6F2FF',
+        'business-surface-high': '#132E54',
+        'business-accent': '#00B0FF',
+        'on-business-accent': '#001E30',
+        'business-muted': '#88B4D9',
+        'labour-bg': '#0A0B0D',
+        'on-labour-bg': '#F1F5F9',
+        'labour-surface': '#16181D',
+        'on-labour-surface': '#F1F5F9',
+        'labour-surface-high': '#22252C',
+        'labour-accent': '#E2E8F0',
+        'on-labour-accent': '#0A0B0D',
+        'labour-muted': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-[390px] min-h-[884px] bg-surface flex flex-col p-page-margin gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Onboarding Header -->
+    <header class="flex items-center justify-between pt-gutter-xs">
+      <a href="../splash-login/SplashLogin.html" aria-label="Back to login" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-surface-container text-on-surface border border-outline-variant hover:border-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex items-center gap-gutter-xs">
+        <span class="w-6 h-1.5 rounded-full bg-primary"></span>
+        <span class="w-6 h-1.5 rounded-full bg-outline-variant"></span>
+      </div>
+      <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">STEP 1/2</span>
+    </header>
+
+    <div class="flex flex-col gap-gutter-xs">
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Set Up Your Profile</h1>
+      <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+        Tell us where you live and your preferred language so we can match relevant schemes.
+      </p>
+    </div>
+
+    <!-- Profile Form -->
+    <form id="profile-form" class="flex flex-col gap-gutter-md flex-1">
+      <!-- Preferred Language Selector -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Preferred Language</span>
+        <div class="grid grid-cols-3 gap-gutter-sm" role="radiogroup" aria-label="Preferred language">
+          <button type="button" data-lang="en" class="lang-btn py-gutter-sm px-gutter-sm rounded-md bg-primary-container text-on-primary-container border border-primary font-label text-label-sm text-center transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">English</span>
+          </button>
+          <button type="button" data-lang="kn" class="lang-btn py-gutter-sm px-gutter-sm rounded-md bg-surface-container text-on-surface border border-outline-variant font-label text-label-sm text-center transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">ಕನ್ನಡ</span>
+          </button>
+          <button type="button" data-lang="hi" class="lang-btn py-gutter-sm px-gutter-sm rounded-md bg-surface-container text-on-surface border border-outline-variant font-label text-label-sm text-center transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">हिन्दी</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Full Name -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Full Name</span>
+        <input id="fullName" type="text" value="Ramesh Gowda" placeholder="Enter your full name" class="w-full rounded-md bg-surface-container border border-outline-variant px-gutter-lg py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+      </label>
+
+      <!-- Age & Gender -->
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Age</span>
+          <input id="age" type="number" value="38" min="14" max="100" placeholder="Years" class="w-full rounded-md bg-surface-container border border-outline-variant px-gutter-lg py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Gender (Optional)</span>
+          <select id="gender" class="w-full rounded-md bg-surface-container border border-outline-variant px-gutter-md py-gutter-md font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <option value="prefer_not">Prefer not to say</option>
+            <option value="male" selected>Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Occupation -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Primary Occupation</span>
+        <select id="occupation" class="w-full rounded-md bg-surface-container border border-outline-variant px-gutter-md py-gutter-md font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          <option value="farmer" selected>Farmer / Cultivator</option>
+          <option value="women_shg">Self-Help Group / Homemaker</option>
+          <option value="msme">Small Business / Shop Owner</option>
+          <option value="labour">Construction / Daily Wage Worker</option>
+        </select>
+      </label>
+
+      <!-- State & District -->
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">State</span>
+          <select id="state" class="w-full rounded-md bg-surface-container border border-outline-variant px-gutter-md py-gutter-md font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <option value="Karnataka" selected>Karnataka</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Uttar Pradesh">Uttar Pradesh</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">District</span>
+          <input id="district" type="text" value="Mandya" placeholder="Enter district" class="w-full rounded-md bg-surface-container border border-outline-variant px-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </label>
+      </div>
+
+      <!-- Continue CTA -->
+      <div class="mt-auto pt-gutter-lg pb-gutter-md">
+        <a id="save-continue-btn" href="../category-selection/CategorySelection.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary-container text-on-primary-container font-label text-label-lg shadow-[0_0_20px_rgba(0,230,118,0.28)] hover:bg-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">Continue to Categories</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      let selectedLang = 'en';
+      const langButtons = document.querySelectorAll('.lang-btn');
+      langButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedLang = btn.getAttribute('data-lang');
+          langButtons.forEach(function (b) {
+            b.className = 'lang-btn py-gutter-sm px-gutter-sm rounded-md bg-surface-container text-on-surface border border-outline-variant font-label text-label-sm text-center transition-colors duration-state-change';
+          });
+          btn.className = 'lang-btn py-gutter-sm px-gutter-sm rounded-md bg-primary-container text-on-primary-container border border-primary font-label text-label-sm text-center transition-colors duration-state-change';
+        });
+      });
+
+      document.getElementById('save-continue-btn').addEventListener('click', function () {
+        const profile = {
+          name: document.getElementById('fullName').value || 'Ramesh Gowda',
+          age: document.getElementById('age').value || '38',
+          gender: document.getElementById('gender').value,
+          occupation: document.getElementById('occupation').value,
+          state: document.getElementById('state').value,
+          district: document.getElementById('district').value || 'Mandya',
+          language: selectedLang
+        };
+        try {
+          localStorage.setItem('janaseva_profile', JSON.stringify(profile));
+        } catch (e) {}
+      });
+    })();
+  </script>
+
+
+</body></html>
